@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title description">
+  <title id="title">Архитектура ВышМаркет</title>
+  <desc id="description">Gateway маршрутизирует HTTP-запросы. Orders и Payments обмениваются сообщениями через две очереди RabbitMQ. У каждого сервиса своя база PostgreSQL.</desc>
+  <rect x="1" y="1" width="958" height="538" rx="20" fill="#f7faff" stroke="#d5e0ee"/>
+  <rect x="340" y="18" width="280" height="44" rx="10" fill="#ecf2fa" stroke="#bdcde3"/>
+  <text x="480" y="47" text-anchor="middle" fill="#152a45" font-family="Arial, sans-serif" font-size="23" font-weight="bold">Пользователь</text>
+  <polyline points="480,62 480,103" fill="none" stroke="#526780" stroke-width="2.5"/>
+  <polygon points="480,103 486,91 474,91" fill="#526780"/>
+  <text x="570" y="88" text-anchor="middle" fill="#395371" font-family="Arial, sans-serif" font-size="17" font-weight="normal">HTTP · X-User-Id</text>
+  <rect x="330" y="104" width="300" height="67" rx="10" fill="#dbeaff" stroke="#8eafd9"/>
+  <text x="480" y="133" text-anchor="middle" fill="#152a45" font-family="Arial, sans-serif" font-size="23" font-weight="bold">Gateway</text>
+  <text x="480" y="158" text-anchor="middle" fill="#395371" font-family="Arial, sans-serif" font-size="17" font-weight="normal">Маршрутизация запросов</text>
+  <polyline points="400,171 400,195 171,195 171,264" fill="none" stroke="#526780" stroke-width="2.5"/>
+  <polygon points="171,264 177,252 165,252" fill="#526780"/>
+  <text x="171" y="184" text-anchor="middle" fill="#395371" font-family="Arial, sans-serif" font-size="18" font-weight="normal">/orders</text>
+  <rect x="31" y="265" width="280" height="75" rx="10" fill="#e3f3ec" stroke="#9abdae"/>
+  <text x="171" y="294" text-anchor="middle" fill="#152a45" font-family="Arial, sans-serif" font-size="23" font-weight="bold">Orders</text>
+  <text x="171" y="319" text-anchor="middle" fill="#395371" font-family="Arial, sans-serif" font-size="17" font-weight="normal">Заказы и статусы</text>
+  <polyline points="171,340 171,430" fill="none" stroke="#526780" stroke-width="2.5"/>
+  <polygon points="171,430 177,418 165,418" fill="#526780"/>
+  <rect x="31" y="431" width="280" height="74" rx="10" fill="#ffffff" stroke="#bdcde3"/>
+  <text x="171" y="460" text-anchor="middle" fill="#152a45" font-family="Arial, sans-serif" font-size="23" font-weight="bold">PostgreSQL</text>
+  <text x="171" y="485" text-anchor="middle" fill="#395371" font-family="Arial, sans-serif" font-size="17" font-weight="normal">orders, outbox</text>
+  <polyline points="560,171 560,195 789,195 789,264" fill="none" stroke="#526780" stroke-width="2.5"/>
+  <polygon points="789,264 795,252 783,252" fill="#526780"/>
+  <text x="789" y="184" text-anchor="middle" fill="#395371" font-family="Arial, sans-serif" font-size="18" font-weight="normal">/accounts</text>
+  <rect x="649" y="265" width="280" height="75" rx="10" fill="#e3f3ec" stroke="#9abdae"/>
+  <text x="789" y="294" text-anchor="middle" fill="#152a45" font-family="Arial, sans-serif" font-size="23" font-weight="bold">Payments</text>
+  <text x="789" y="319" text-anchor="middle" fill="#395371" font-family="Arial, sans-serif" font-size="17" font-weight="normal">Счета и оплата</text>
+  <polyline points="789,340 789,430" fill="none" stroke="#526780" stroke-width="2.5"/>
+  <polygon points="789,430 795,418 783,418" fill="#526780"/>
+  <rect x="649" y="431" width="280" height="74" rx="10" fill="#ffffff" stroke="#bdcde3"/>
+  <text x="789" y="460" text-anchor="middle" fill="#152a45" font-family="Arial, sans-serif" font-size="23" font-weight="bold">PostgreSQL</text>
+  <text x="789" y="485" text-anchor="middle" fill="#395371" font-family="Arial, sans-serif" font-size="17" font-weight="normal">accounts, inbox, outbox</text>
+  <rect x="338" y="224" width="284" height="168" rx="12" fill="#edf2f9" stroke="#bdcde3"/>
+  <text x="480" y="252" text-anchor="middle" fill="#152a45" font-family="Arial, sans-serif" font-size="22" font-weight="bold">RabbitMQ</text>
+  <text x="480" y="281" text-anchor="middle" fill="#395371" font-family="Arial, sans-serif" font-size="17" font-weight="normal">Запрос на оплату</text>
+  <polyline points="311,293 649,293" fill="none" stroke="#526780" stroke-width="2.5"/>
+  <polygon points="649,293 637,299 637,287" fill="#526780"/>
+  <polyline points="649,328 311,328" fill="none" stroke="#526780" stroke-width="2.5"/>
+  <polygon points="311,328 323,322 323,334" fill="#526780"/>
+  <text x="480" y="355" text-anchor="middle" fill="#395371" font-family="Arial, sans-serif" font-size="17" font-weight="normal">Результат оплаты</text>
+</svg>

@@ -1,0 +1,95 @@
+name: vyshmarket
+
+x-app-healthcheck: &app-healthcheck
+  test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+  interval: 3s
+  timeout: 3s
+  retries: 20
+
+services:
+  gateway:
+    build:
+      context: .
+      target: gateway
+    healthcheck: *app-healthcheck
+    environment:
+      ORDERS_URL: http://orders:8080
+      PAYMENTS_URL: http://payments:8080
+    ports:
+      - "127.0.0.1:${VYSHMARKET_PORT:-8080}:8080"
+    depends_on:
+      orders:
+        condition: service_healthy
+      payments:
+        condition: service_healthy
+
+  orders:
+    build:
+      context: .
+      target: orders
+    healthcheck: *app-healthcheck
+    environment:
+      DATABASE_URL: postgres://orders:orders@orders-db:5432/orders?sslmode=disable
+      RABBITMQ_URL: amqp://vyshmarket:vyshmarket@rabbitmq:5672/
+    depends_on:
+      orders-db:
+        condition: service_healthy
+
+  payments:
+    build:
+      context: .
+      target: payments
+    healthcheck: *app-healthcheck
+    environment:
+      DATABASE_URL: postgres://payments:payments@payments-db:5432/payments?sslmode=disable
+      RABBITMQ_URL: amqp://vyshmarket:vyshmarket@rabbitmq:5672/
+    depends_on:
+      payments-db:
+        condition: service_healthy
+
+  orders-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: orders
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: orders
+    volumes:
+      - orders-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "orders", "-d", "orders"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  payments-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: payments
+      POSTGRES_USER: payments
+      POSTGRES_PASSWORD: payments
+    volumes:
+      - payments-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "payments", "-d", "payments"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: vyshmarket
+      RABBITMQ_DEFAULT_PASS: vyshmarket
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  orders-data:
+  payments-data:
+  rabbitmq-data:
